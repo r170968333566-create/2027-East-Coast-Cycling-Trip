@@ -1,158 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home | 2027 East Coast Cycling Trip</title>
-<!-- 每個頁面都是獨立的 HTML；導覽列和頁尾在每頁都要同步修改 -->
-<style>
-:root{--sea:#0b4f6c;--deep:#082f40;--sun:#f28c28;--sand:#f7f3ea;--ink:#1d2a30;--line:#d8d2c4}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--sand);color:var(--ink);line-height:1.65}
-nav{position:sticky;top:0;z-index:9;background:var(--deep);display:flex;gap:20px;padding:14px 20px;overflow-x:auto;white-space:nowrap}
-nav a{color:#fff;text-decoration:none;font-size:.92rem}
-nav a:hover{color:var(--sun)}
-header{min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;padding:48px 8vw;color:#fff;
- 
- background:linear-gradient(160deg,#1b8aa8,var(--sea) 45%,var(--deep))}
-h1{font-size:clamp(2.4rem,8vw,5.5rem);line-height:1.05;margin-bottom:14px}
-h2{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--sea);margin-bottom:8px}
-h3{margin-bottom:6px}
-.btn{display:inline-block;background:var(--sun);color:var(--deep);font-weight:700;padding:12px 26px;border-radius:40px;text-decoration:none;margin-top:20px;align-self:flex-start}
-section{max-width:960px;margin:auto;padding:64px 20px;border-bottom:1px solid var(--line)}
-.genre{display:block;color:#a65308;font-size:.85rem;font-weight:700;margin-bottom:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
-.ph{background:#dce7ea;border:2px dashed #7fa3b0;border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:12px;color:var(--sea)}
-.wide{aspect-ratio:16/9;margin-top:24px}
-.day{border-left:4px solid var(--sun);padding:4px 0 24px 20px;margin-top:20px}
-.diary{background:#fffdf6;border:1px solid var(--line);padding:28px;font-family:Georgia,serif;margin-top:24px}
-details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:12px}
-summary{cursor:pointer;font-weight:600}
-ul.check{list-style:none;margin-top:10px}
-footer{background:var(--deep);color:#cfe0e6;text-align:center;padding:36px 20px;font-size:.9rem}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | 2027 East Coast Cycling Trip</title>
+  <style>
+    :root {
+      --sea: #0b4f6c;
+      --deep: #082f40;
+      --sun: #f28c28;
+      --sand: #f7f3ea;
+      --ink: #1d2a30;
+      --line: #d8d2c4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.65;
+    }
 
-header{background:linear-gradient(#082f4000 35%,#082f40ee),url('images/p00.jpg') center/cover;text-shadow:0 1px 8px #000c}
-header .btn{text-shadow:none}
-img{max-width:100%;display:block}
-.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
-.photos img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:10px}
-.stop{margin-top:32px}
-.stop.race h3::before{content:"🏁 "}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:10px}
-.chips li{background:#fde3c4;border-radius:30px;padding:4px 12px;font-size:.88rem}
-.map{margin:24px auto;max-width:520px;background:#fff;border-radius:12px;padding:12px}
-.scroll{overflow-x:auto;margin-top:20px}
-table{width:100%;border-collapse:collapse;background:#fff}
-td,th{border:1px solid var(--line);padding:9px 12px;text-align:left}
-.price{font-size:2.2rem;font-weight:800;color:var(--sea)}
-.qr{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;text-align:center}
-.qr img{width:170px}
-.btn{margin-right:10px}
-figcaption{font-size:.9rem;margin-top:6px}
+    /* 頂部導覽列 */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 9;
+      background: var(--deep);
+      display: flex;
+      gap: 20px;
+      padding: 14px 8vw;
+      overflow-x: auto;
+      white-space: nowrap;
+      border-bottom: 3px solid var(--sun);
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.on {
+      color: var(--sun);
+      font-weight: 700;
+    }
 
-nav a.on{color:var(--sun);font-weight:700}
-.pt{font-size:clamp(1.8rem,5vw,2.8rem);color:var(--sea);margin-bottom:8px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;text-align:center}
-.facts b{display:block;font-size:1.7rem;color:var(--sea)}
-a.card{color:inherit;text-decoration:none;display:block;transition:transform .15s}
-a.card:hover{transform:translateY(-3px);border-color:var(--sun)}
-a.card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:10px}
-.masonry{columns:3 240px;column-gap:12px;margin-top:20px}
-.masonry figure{break-inside:avoid;margin-bottom:12px}
-.masonry img{width:100%;border-radius:10px}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.jump a{background:var(--sea);color:#fff;padding:6px 16px;border-radius:30px;text-decoration:none;font-size:.9rem}
-.jump a:hover{background:var(--sun);color:var(--deep)}
-.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;margin-top:24px}
-footer a{color:#fff}
-footer p+p{margin-top:6px}
-</style>
+    /* 主視覺 Banner（仿賽事主 KV 氣勢） */
+    header {
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px 8vw;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(8, 47, 64, 0.35) 0%, rgba(8, 47, 64, 0.88) 100%),
+                  url('images/p00.jpg') center/cover;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    .kicker {
+      font-size: .95rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #ffd599;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      line-height: 1.06;
+      margin-bottom: 12px;
+    }
+    .date-line {
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      margin-bottom: 20px;
+      color: #f3f7f9;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--sun);
+      color: var(--deep);
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 40px;
+      text-decoration: none;
+      text-shadow: none;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: .95;
+    }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    /* 快捷圓形入口（仿台北馬拉松下方圓鈕列） */
+    .quick-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 28px 8vw;
+    }
+    .quick-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--deep);
+      font-weight: 700;
+      font-size: .92rem;
+      gap: 10px;
+      transition: transform .15s ease;
+    }
+    .quick-item:hover {
+      transform: translateY(-3px);
+      color: var(--sea);
+    }
+    .circle-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--sea);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(8, 47, 64, 0.16);
+    }
+
+    /* 核心亮點與理念 */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px 64px;
+    }
+    .summary-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--sea);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 36px;
+    }
+    .summary-box h2 {
+      font-size: 1.6rem;
+      color: var(--sea);
+      margin-bottom: 10px;
+    }
+    .summary-box p + p {
+      margin-top: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--sea);
+      margin-bottom: 4px;
+    }
+    .stat-card span {
+      font-size: .9rem;
+      color: #4a5a62;
+    }
+
+    footer {
+      background: var(--deep);
+      color: #cfe0e6;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: .9rem;
+    }
+    footer a { color: #fff; }
+    footer p + p { margin-top: 6px; }
+  </style>
 </head>
 <body>
-<nav><a href="index.html" class="on">Home</a><a href="route.html">Route</a><a href="photos.html">Photos</a><a href="video.html">Video</a><a href="stories.html">Stories</a><a href="prepare.html">Prepare</a><a href="faq.html">FAQ</a><a href="join.html">Join</a></nav>
-<header>
-<p>NYCU Cycling Club × NTHU Cycling Club</p>
-<h1>2027 East Coast<br>Cycling Trip</h1>
-<p>Jan 4 (Mon) – Jan 8 (Fri)</p>
-<div><a class="btn" href="route.html">See the route</a><a class="btn" href="join.html">Join the ride</a></div>
-</header>
-<main>
-<!-- ========== Our Purpose ========== -->
-<section id="about">
-<span class="genre">Genre: Introductory article</span>
-<h2>Our Purpose</h2>
-<p>Three days, 180 kilometres. For most of our riders, this is the first long-distance cycling trip of their life.</p>
-<p>There is a beach clean-up, there are races, and there is time to stop and look at the sea.</p>
-<p><strong>You don't have to be strong. You only have to be willing to try once.</strong></p>
-<p>The trip is organized by the NYCU Cycling Club and the NTHU Cycling Club, and led by Li-En Chu and Ping-Hsun Chang.</p>
-</section>
-<<<<<<< HEAD
-<section><div class="facts"><div><b>Jan 4–8</b>2027</div><div><b>180 km</b>by bike</div><div><b>5 days</b>4 nights</div><div><b>NT$ 5,300</b>Crew NT$ 4,800</div></div></section><section id="explore"><h2>Explore the Trip</h2><div class="grid"><a class="card" href="route.html"><img src="images/p03.jpg" alt="Route" loading="lazy"><h3>Route</h3><p>Five days, day by day, with every stop.</p></a><a class="card" href="photos.html"><img src="images/p24.jpg" alt="Photos" loading="lazy"><h3>Photos</h3><p>Pictures from the road.</p></a><a class="card" href="video.html"><img src="images/p08.jpg" alt="Video" loading="lazy"><h3>Video</h3><p>Watch the ride.</p></a><a class="card" href="stories.html"><img src="images/p25.jpg" alt="Rider Stories" loading="lazy"><h3>Rider Stories</h3><p>Diary and voices of riders.</p></a><a class="card" href="prepare.html"><img src="images/p17.jpg" alt="Prepare" loading="lazy"><h3>Prepare</h3><p>Dates, fees and what to bring.</p></a><a class="card" href="faq.html"><img src="images/p20.jpg" alt="FAQ" loading="lazy"><h3>FAQ</h3><p>Quick answers to common questions.</p></a></div></section></main>
-<footer>
-<p><strong>2027 East Coast Cycling Trip</strong> · NYCU Cycling Club × NTHU Cycling Club</p>
-<p>Contact: [email or Instagram of the organizers]</p>
-<p><a href="index.html">Home</a> · <a href="route.html">Route</a> · <a href="photos.html">Photos</a> · <a href="video.html">Video</a> · <a href="stories.html">Stories</a> · <a href="prepare.html">Prepare</a> · <a href="faq.html">FAQ</a> · <a href="join.html">Join</a></p>
-<p>Multigenre English Writing Final Project · 黃士恩 · 林珈生 · 張秉洵</p>
-</footer>
-=======
+  <nav>
+    <a href="index.html" class="on">Home</a>
+    <a href="route.html">Route</a>
+    <a href="photos.html">Photos</a>
+    <a href="video.html">Video</a>
+    <a href="stories.html">Stories</a>
+    <a href="prepare.html">Prepare</a>
+    <a href="faq.html">FAQ</a>
+    <a href="join.html">Join</a>
+  </nav>
 
-<!-- ========== The Route ========== -->
-<section id="route">
-<span class="genre">Genre: Itinerary / travel guide</span>
-<h2>The Route</h2>
-<div class="map"><img src="images/map.png" alt="Map of the five-day route: Hsinchu, Taitung, Sanxiantai, Ruisui, Hualien City"></div><div class="day"><h3>Day 1 (Mon, Jan 4): Transfer Day, Hsinchu → Taitung by coach</h3><ul class="chips"><li>Depart NTHU</li><li>By freeway</li><li>Pinweixuan Rest Stop</li><li>Lunch</li><li>Arrive at hotel</li></ul><div class="stop"><h3>Pinweixuan Rest Stop</h3><p>Pinweixuan is a rest stop in Fangshan, Pingtung. Unlike an ordinary rest stop, it sits right on the coast with a wide ocean view. While you eat lunch you can walk on the pebble beach, stack stones and skim a few across the water.</p><div class="photos"><img src="images/p04.jpg" alt="Pinweixuan Rest Stop" loading="lazy"></div></div></div><div class="day"><h3>Day 2 (Tue, Jan 5): Taitung → Sanxiantai</h3><ul class="chips"><li>Depart Taitung</li><li>Xiaoyeliu</li><li>Beach clean-up</li><li>Dulan (lunch)</li><li>Donghe (snack)</li><li>Flat time trial</li><li>Jinzun Rest Area</li><li>Chenggong</li><li>Sanxiantai</li></ul><div class="stop"><h3>Xiaoyeliu</h3><p>Next to Fugang Fishing Harbour, the coast here has been carved by the sea into wave-like rock formations. Because it looks so much like Yehliu on the north coast, it is called “Little Yehliu”.</p><div class="photos"><img src="images/p05.jpg" alt="Xiaoyeliu" loading="lazy"><img src="images/p06.jpg" alt="Xiaoyeliu" loading="lazy"></div></div><div class="stop"><h3>Shanyuan Beach Clean-up</h3><p>At the southern end of Dulan Bay, this is the only golden sand beach on the east coast. It curves gently, runs about one kilometre, and has coral reef at both ends.</p><div class="photos"><img src="images/p07.jpg" alt="Shanyuan Beach Clean-up" loading="lazy"><img src="images/p08.jpg" alt="Shanyuan Beach Clean-up" loading="lazy"></div></div><div class="stop"><h3>Lunch in Dulan</h3><p>Dulan is the largest indigenous community on the southern east coast, with Dulan Mountain behind it and the blue Pacific in front. Besides the county-listed Dulan Site, it has a rich intertidal zone and a distinctive Amis culture.</p><div class="photos"><img src="images/p09.jpg" alt="Lunch in Dulan" loading="lazy"><img src="images/p10.jpg" alt="Lunch in Dulan" loading="lazy"></div></div><div class="stop race"><h3>Flat Time Trial</h3><p>Enjoy the rush of riding flat out through quiet rice fields. Push past your own limit, give it everything, and win it for your team.</p><div class="photos"><img src="images/p11.jpg" alt="Flat Time Trial" loading="lazy"><img src="images/p12.jpg" alt="Flat Time Trial" loading="lazy"></div></div><div class="stop"><h3>Sanxiantai</h3><p>An eight-arch footbridge links Sanxiantai to the mainland. Legend says that when the Eight Immortals crossed the sea, three of them rested here and left their footprints behind — hence the name, which means “Three Immortals Terrace”.</p><div class="photos"><img src="images/p13.jpg" alt="Sanxiantai" loading="lazy"></div></div></div><div class="day"><h3>Day 3 (Wed, Jan 6): Sanxiantai → Ruisui</h3><ul class="chips"><li>Depart Chenggong</li><li>Highway 11</li><li>Yuchang Highway</li><li>Yuchang hill climb</li><li>Yuli (lunch)</li><li>Route 193</li><li>Chunri Police Station</li><li>Ruisui</li></ul><div class="stop"><h3>Provincial Highway 11</h3><p>Highway 11 is the main road linking Hualien and Taitung. It runs about 168 kilometres, with spectacular coastal scenery the whole way — a long-time favourite among visitors.</p><div class="photos"><img src="images/p14.jpg" alt="Provincial Highway 11" loading="lazy"><img src="images/p15.jpg" alt="Provincial Highway 11" loading="lazy"></div></div><div class="stop"><h3>Yuchang Highway</h3><p>The Yuchang Highway links Yuli in Hualien with Changbin in Taitung, about 16.22 km. Its most remarkable feature is a 2,660-metre tunnel straight through the Coastal Range, cutting a two-hour drive down to minutes. The views along it are wide and dramatic, and you may even catch the local phenomenon of rain on the east side while the west stays sunny.</p><div class="photos"><img src="images/p16.jpg" alt="Yuchang Highway" loading="lazy"><img src="images/p17.jpg" alt="Yuchang Highway" loading="lazy"></div></div><div class="stop race"><h3>Yuchang Hill Climb</h3><p>Ride all the way up the Yuchang Highway! A 5 km timed section at an average gradient of 5.3%. Find your breathing, turn the pedals steadily, and the finish line is right there — a long, steady climb is perfect if you want to test yourself.</p><div class="photos"><img src="images/p18.jpg" alt="Yuchang Hill Climb" loading="lazy"></div></div><div class="stop"><h3>Yuli Town</h3><p>Yuli, once known as Pushige, sits in southern Hualien County in the middle of the East Rift Valley, between the Central Mountain Range and the Coastal Range.</p><div class="photos"><img src="images/p19.jpg" alt="Yuli Town" loading="lazy"></div></div><div class="stop"><h3>County Route 193</h3><p>Rice fields and mountains woven together along the road. Often called the most beautiful county road in Taiwan, it carries little traffic and is a long-standing favourite among cyclists.</p><div class="photos"><img src="images/p20.jpg" alt="County Route 193" loading="lazy"><img src="images/p21.jpg" alt="County Route 193" loading="lazy"></div></div><div class="stop"><h3>Chunri Police Station</h3><p>Chunri Police Station stands on County Route 193 in Chunri village, Yuli, Hualien. The Tropic of Cancer line painted on the ground runs exactly through the middle of the station. The sun above the entrance is an Amis motif representing the rising sun.</p><div class="photos"><img src="images/p22.jpg" alt="Chunri Police Station" loading="lazy"></div></div><div class="stop"><h3>Hoya Hot Spring</h3><p>A hot spring resort in Ruisui, with a water slide pool, a sauna and a cold-water swimming pool. After a soak here, everyone says the tiredness of the first three days just about disappears.</p><div class="photos"><img src="images/p23.jpg" alt="Hoya Hot Spring" loading="lazy"></div></div></div><div class="day"><h3>Day 4 (Thu, Jan 7): Ruisui → Hualien City</h3><ul class="chips"><li>Depart Ruisui</li><li>Danong Dafu Forest</li><li>Guangfu Sugar Factory</li><li>Fenglin (lunch)</li><li>Dong Hwa University</li><li>Container Starbucks</li><li>Hualien City</li></ul><div class="stop"><h3>Danong Dafu Forest Park</h3><p>Taiwan's first lowland forest park, rich in wildlife: flowers in spring, fireflies and birds in summer, maple leaves in autumn and winter — a different face in every season.</p><div class="photos"><img src="images/p24.jpg" alt="Danong Dafu Forest Park" loading="lazy"><img src="images/p25.jpg" alt="Danong Dafu Forest Park" loading="lazy"></div></div><div class="stop"><h3>Dong Hwa University</h3><p>Known as the academic heart of the East Rift Valley, this comprehensive university is recognised for distinctive research and teaching. It sits in Hualien, a place of simple living and rich natural and cultural resources, with a campus that is a pleasure to ride through.</p><div class="photos"><img src="images/p26.jpg" alt="Dong Hwa University" loading="lazy"></div></div><div class="stop"><h3>Container Starbucks</h3><p>The Starbucks Hualien Bay store is Asia's first Starbucks built out of shipping containers, designed by the renowned Japanese architect Kengo Kuma.</p><div class="photos"><img src="images/p27.jpg" alt="Container Starbucks" loading="lazy"></div></div></div><div class="day"><h3>Day 5 (Fri, Jan 8): Heading Home</h3><ul class="chips"><li>Hualien City hotel</li><li>Check out</li><li>Rented a Giant bike? Return it</li><li>Brought your own? Go your own way</li></ul></div>
-</section>
+  <header>
+    <p class="kicker">NYCU Cycling Club × NTHU Cycling Club</p>
+    <h1>2027 East Coast<br>Cycling Trip</h1>
+    <p class="date-line">Jan 4 (Mon) – Jan 8 (Fri)</p>
+    <div class="cta-row">
+      <a class="btn" href="join.html">Join the Ride</a>
+      <a class="btn secondary" href="route.html">Route & Info</a>
+    </div>
+  </header>
 
-<!-- ========== On the Road ========== -->
-<section id="gallery">
-<span class="genre">Genre: Photo essay</span>
-<h2>On the Road</h2>
-<!-- 圖說可改成你們自己的故事 -->
-<div class="grid"><figure><img src="images/p01.jpg" alt="Under blue sky and tree shade." loading="lazy" style="border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%"><figcaption>Under blue sky and tree shade.</figcaption></figure><figure><img src="images/p02.jpg" alt="Palm trees, mountains and a long road ahead." loading="lazy" style="border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%"><figcaption>Palm trees, mountains and a long road ahead.</figcaption></figure><figure><img src="images/p03.jpg" alt="Rounding the bend together." loading="lazy" style="border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%"><figcaption>Rounding the bend together.</figcaption></figure></div>
-</section>
+  <div class="quick-bar">
+    <div class="quick-grid">
+      <a class="quick-item" href="route.html">
+        <div class="circle-icon">🗺️</div>
+        <span>Route</span>
+      </a>
+      <a class="quick-item" href="prepare.html">
+        <div class="circle-icon">🎒</div>
+        <span>Prepare</span>
+      </a>
+      <a class="quick-item" href="faq.html">
+        <div class="circle-icon">❓</div>
+        <span>FAQ</span>
+      </a>
+      <a class="quick-item" href="join.html">
+        <div class="circle-icon">🚴</div>
+        <span>Join</span>
+      </a>
+    </div>
+  </div>
 
+  <main>
+    <section class="summary-box">
+      <h2>Our Purpose</h2>
+      <p>
+        For most of our riders, this is the first multi-day coastal cycling trip of their life.
+        Between coastal roads, team pacing, and moments by the Pacific, the goal is simple:
+        ride safely together and experience the east coast firsthand.
+      </p>
+      <p><strong>You don't have to be strong. You only have to be willing to try once.</strong></p>
+      <p>Organized by NYCU Cycling Club and NTHU Cycling Club, led by Li-En Chu and Ping-Hsun Chang.</p>
+    </section>
 
-<!-- ========== Before You Go ========== -->
-<section id="gear">
-<span class="genre">Genre: Practical guide</span>
-<h2>Before You Go</h2>
-<div class="grid">
-<div class="card"><h3>Your bike</h3><p>A geared road bike or touring bike is best. Folding bikes and mountain bikes are welcome, but will be harder work. It has rained during almost every past trip, so your brakes must be in good order.</p></div>
-<div class="card"><h3>Mandatory bike check and briefing</h3><p>Sunday, Jan 3, 2027<br>Full bike check: 13:00–15:00<br>Briefing: 15:30–17:00</p></div>
-<div class="card"><h3>Practise and stay updated</h3><p>Join the club's group rides to get used to the pace and your bike. Pre-trip notes and the packing list will be posted in the Facebook group.</p></div>
-</div>
-</section>
+    <section class="stats" aria-label="Trip overview">
+      <div class="stat-card">
+        <strong>Jan 4–8, 2027</strong>
+        <span>Event Dates</span>
+      </div>
+      <div class="stat-card">
+        <strong>5 Days / 4 Nights</strong>
+        <span>Duration</span>
+      </div>
+      <div class="stat-card">
+        <strong>NT$ 5,300</strong>
+        <span>Rider Fee (Crew NT$ 4,800)</span>
+      </div>
+      <div class="stat-card">
+        <strong>East Coast</strong>
+        <span>Taitung to Hualien</span>
+      </div>
+    </section>
+  </main>
 
-<!-- ========== Key Dates and Fees ========== -->
-<section id="fees">
-<span class="genre">Genre: Announcement</span>
-<h2>Key Dates and Fees</h2>
-<p class="price">NT$ 5,300</p><p>Crew: NT$ 4,800</p>
-<div class="grid"><div class="card"><h3>Included</h3><p>4 nights' lodging, meals during the trip, travel insurance, coach and bike truck from Hsinchu to Taitung</p></div>
-<div class="card"><h3>Not included</h3><p>Bike rental (approx. NT$2,300), Day 5 return ticket, personal spending</p></div></div>
-<div class="scroll"><table><tr><th>Date</th><th>Event</th></tr><tr><td>Sep 10 (Thu), 2026</td><td>Registration opens, info session</td></tr><tr><td>Dec 6 (Sun), 2026</td><td>Registration closes</td></tr><tr><td>Jan 3 (Sun), 2027</td><td>Briefing and full bike check</td></tr><tr><td>Jan 4–8 (Mon–Fri), 2027</td><td>The trip</td></tr></table></div>
-</section>
-
-<!-- ========== Questions ========== -->
-<section id="faq">
-<span class="genre">Genre: FAQ</span>
-<h2>Questions</h2>
-<details><summary>Is the route going to be tough?</summary><p>You will get tired, but you won't be left to struggle. Every day has several rest stops, and each squad has a leader riding at the back. If you want to take it slow, that's fine — enjoy the scenery and chat with your squad leader. If anything happens on the road, they are there to help.</p></details><details><summary>Do I need to train beforehand?</summary><p>You don't need to be fast. The trip was designed for people with no long-distance experience. Once you sign up, come along to the club's group rides to get used to the pace and to your own bike — the five days will feel much easier.</p></details><details><summary>What kind of bike can I bring?</summary><p>A geared road bike or touring bike is best. Folding bikes and mountain bikes are welcome too, but they will be harder work. We run a full bike check for everyone on the day of the briefing — brakes, gears and tyre pressure.</p></details><details><summary>What if I don't own a bike?</summary><p>You can still join. After we arrive in Taitung we go together to a Giant store to rent bikes, and return them in Hualien on Day 5 (rental is not included in the fee). If you rent, you don't need to ship a bike — you and your luggage simply take the coach to Taitung.</p></details><details><summary>Do I have to carry my own luggage?</summary><p>You carry your own luggage while riding, and the hotels along the way offer laundry. For the flat time trial and the hill climb you can hand your bags to your squad leader and just go for it. A recommended clothing and packing list will be posted in the Facebook group nearer the time.</p></details>
-</section>
-
-<!-- ========== Ride With Us ========== -->
-<section id="join">
-<span class="genre">Genre: Invitation / call to action</span>
-<h2>Ride With Us</h2>
-<p>Registration closes on <strong>Sunday, December 6, 2026</strong>. Still have questions? Join the Facebook group and just ask.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeWrfBlH-xhaIsROcSMdKre3jsB9ZMCL69ODtnF09hN8fkcxA/viewform" target="_blank" rel="noopener">Sign-up form</a><a class="btn" href="https://www.facebook.com/share/g/1Ct7DRAXh9/" target="_blank" rel="noopener">Facebook group</a>
-<div class="qr"><figure><img src="images/qr-form.png" alt="QR code for the sign-up form"><figcaption>Sign-up form</figcaption></figure><figure><img src="images/qr-fb.png" alt="QR code for the Facebook group"><figcaption>FB group</figcaption></figure></div>
-<p><strong>See you on the east coast!</strong></p>
-</section>
-</main>
-<footer>2027 East Coast Cycling Trip · Multigenre English Writing Final Project<br>黃士恩 · 林珈生 · 張秉洵</footer>
->>>>>>> ca2839b4945b304b362ed80d8c22fc90d0b424d0
+  <footer>
+    <p><strong>2027 East Coast Cycling Trip</strong> · NYCU Cycling Club × NTHU Cycling Club</p>
+    <p>2027 East Coast Cycling Trip · Multigenre English Writing Final Project · 黃士恩 · 林珈生 · 張秉洵</p>
+  </footer>
 </body>
 </html>
